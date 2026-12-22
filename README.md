@@ -16,4 +16,19 @@ sudo modprobe can-isotp
 sudo ip link add dev vcan0 type vcan
 sudo ip link set up vcan0
 
-
+#running verification
+#in terminal1
+candump van0 
+#in terminal2
+cansend vcan0 123#11111111
+cansend vcan0 123#1122334455667788
+cansend vcan0 123#112233445566778899
+cansend vcan0 7FF#01
+cansend vcan0 800#01
+#output
+vcan0  123   [4]  DE AD BE EF
+vcan0  123   [4]  11 11 11 11
+vcan0  123   [8]  11 22 33 44 55 66 77 88
+vcan0  123   [8]  11 22 33 44 55 66 77 88
+vcan0  7FF   [1]  01
+vcan0  000   [1]  01
